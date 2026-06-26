@@ -1,0 +1,64 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        x:Class="MovieApp.Views.MovieWindow"
+        Title="ADD | EDIT"
+		Background="#160029"
+		Width="450" 
+		Height="700"
+        CanResize="False">
+		
+	<ScrollViewer>
+	<StackPanel Margin="20" Spacing="10" >
+		<Border Background="#f5e9e2" CornerRadius="50" Width="385" Padding="8,2" BoxShadow=" 0 0 35 -4 #d44d5c">
+			<TextBlock Text="ИНФОРМАЦИЯ О ФИЛЬМЕ" Foreground="#D44D5C" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
+		</Border>
+		
+		<TextBlock Text="Название" FontWeight="Bold"/>
+		<TextBox x:Name="TitleBox" Watermark="Введите название фильма..."/>
+
+		<TextBlock Text="Постер" FontWeight="Bold"/>
+		<StackPanel Orientation="Horizontal" Spacing="10">
+			<TextBox x:Name="PosterPathBox" Watermark="Путь к файлу постера..." Width="250" TextChanged="PosterPathBox_TextChanged"/>
+			<Button Content="проводник" Click="BrowsePosterButton_Click" Background="#773344" Foreground="#e3b5a4" FontWeight="Bold"/>
+		</StackPanel>
+		<Border Background="#2A0033" CornerRadius="2" Height="200" Width="150" HorizontalAlignment="Center">
+			<Image x:Name="PosterPreview" Stretch="UniformToFill" VerticalAlignment="Center"/>
+		</Border>
+		
+		<TextBlock Text="Год" FontWeight="Bold"/>
+		<NumericUpDown x:Name="YearBox" Minimum="1900" Maximum="2100"/>
+
+		<TextBlock Text="Режиссёр" FontWeight="Bold"/>
+		<TextBox x:Name="DirectorBox" Watermark="Имя режиссёра..."/>
+
+		<TextBlock Text="Жанр" FontWeight="Bold"/>
+		<TextBox x:Name="GenreBox" Watermark="Жанр фильма..."/>
+
+		<TextBlock Text="Длительность [МИН]" FontWeight="Bold"/>
+		<NumericUpDown x:Name="DurationBox" Minimum="1" Maximum="1000"/>
+
+		<TextBlock Text="★Оценка [1-10]" FontWeight="Bold"/>
+		<StackPanel Orientation="Horizontal" Spacing="10">
+			<Slider x:Name="RatingSlider" Minimum="1" Maximum="10" Value="1" Width="300" ValueChanged="RatingSlider_ValueChanged"/>
+				<TextBlock x:Name="RatingValueText" Text="★1" FontWeight="Bold" />
+		</StackPanel>
+
+		<TextBlock Text="Статус" FontWeight="Bold"/>
+		<StackPanel Orientation="Horizontal" Spacing="15">
+			<RadioButton x:Name="StatusPlanned" Content="В планах" GroupName="Status" IsChecked="True"/>
+			<RadioButton x:Name="StatusWatching" Content="Смотрю" GroupName="Status"/>
+			<RadioButton x:Name="StatusWatched" Content="Посмотрел" GroupName="Status"/>
+		</StackPanel>
+		
+		<TextBlock Text="Отзыв" FontWeight="Bold"/>
+		<TextBox x:Name="ReviewBox" Watermark="Напишите ваш отзыв..." AcceptsReturn="True" Height="100" TextWrapping="Wrap"/>
+
+		<StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,20,0,0">
+			<Button Content="SAVE" Click="SaveButton_Click" Background="#E3B5A4" Foreground="#773344" FontWeight="Bold" Width="100" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+			<Button Content="CANCEL" Click="CancelButton_Click" Background="#773344" Foreground="#E3B5A4" FontWeight="Bold" Width="100" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+		</StackPanel>
+	</StackPanel>
+</ScrollViewer>
+</Window>

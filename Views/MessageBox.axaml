@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        x:Class="MovieApp.Views.MessageBox"
+        Title="message"
+		Background="#160029"
+		Width="430" 
+		Height="170"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+	<Grid Margin="20">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+
+		<TextBlock Grid.Row="0" Text="MESSAGE" FontWeight="Bold" FontSize="16" Margin="0,0,0,10"/>
+
+		<TextBlock x:Name="MessageText" Grid.Row="1" TextWrapping="Wrap" FontSize="14"/>
+
+		<StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="0,20,0,0">
+			<Button x:Name="YesButton" Content="Да" Click="YesButton_Click" Background="#f5e9e2" Foreground="#d44d5c" FontWeight="Bold" Width="80"  HorizontalContentAlignment="Center" IsVisible="False"/>
+			
+			<Button x:Name="NoButton" Content="Нет" Click="NoButton_Click" Background="#773344" Foreground="#e3b5a4" FontWeight="Bold" Width="80"  HorizontalContentAlignment="Center" IsVisible="False"/>
+
+			<Button x:Name="OkButton" Content="OK" Click="OkButton_Click" Background="#d44d5c" Foreground="#160029" FontWeight="Bold" Width="80" HorizontalContentAlignment="Center"/>
+		</StackPanel>
+	</Grid>
+</Window>

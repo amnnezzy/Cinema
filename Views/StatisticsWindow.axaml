@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        x:Class="MovieApp.Views.StatisticsWindow"
+        Title="STATICTICS"
+		Background="#160029"
+		Width="430" 
+		Height="400"
+        CanResize="False">
+	<StackPanel Margin="25" Spacing="13">
+		<Border Background="#f5e9e2" CornerRadius="50" Padding="3,3" Width="220" BoxShadow=" 0 0 35 -4 #d44d5c">
+		<TextBlock Text="СТАТИСТИКА" Foreground="#d44d5c" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center"/>
+		</Border>
+			
+		<Border Background="#F5E9E2" CornerRadius="8" Padding="15" BoxShadow=" 0 0 35 -4 #d44d5c">
+			<StackPanel Spacing="5">
+				<TextBlock Text="• основная информация" FontWeight="Bold" FontSize="16" Foreground="#160029"/>
+				<TextBlock x:Name="CountText" Text="Всего фильмов: 0" Foreground="#160029"/>
+				<TextBlock x:Name="RatingText" Text="Средняя оценка: 0" Foreground="#160029"/>
+				<TextBlock x:Name="GenreText" Text="Любимый жанр: Нет данных" Foreground="#160029"/>
+			</StackPanel>
+		</Border>
+
+		<Border Background="#F5E9E2" CornerRadius="8" Padding="15" BoxShadow=" 0 0 35 -4 #d44d5c">
+			<StackPanel Spacing="5">
+				<TextBlock Text="• статусы фильмов" FontWeight="Bold" FontSize="16" Foreground="#160029"/>
+				<TextBlock x:Name="PlanningText" Text="В планах: 0" Foreground="#160029"/>
+				<TextBlock x:Name="WatchingText" Text="Смотрю: 0" Foreground="#160029"/>
+				<TextBlock x:Name="WatchedText" Text="Посмотрел: 0" Foreground="#160029"/>
+			</StackPanel>
+		</Border>
+
+		<Button Content="Закрыть" Click="CloseButton_Click" Background="#773344" Foreground="#E3B5A4" FontWeight="Bold" Width="100" HorizontalAlignment="Center" HorizontalContentAlignment="Center"/>
+	</StackPanel>
+</Window>
